@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAPPY BIRTHDAY 🌕🦢</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            background: #050505;
+            background-image: url('bg1.jpg'); 
+            background-size: cover;
+            background-position: center;
+            color: white;
+            font-family: 'Arial Black', 'Arial', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+            transition: background-image 0.5s ease-in-out;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        #init {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+        }
+
+        #start-btn {
+            background: #ffff00; color: #000; border: none;
+            padding: 20px 50px; font-size: 1.4rem; font-weight: 900;
+            border-radius: 50px; cursor: pointer;
+            box-shadow: 0 0 30px rgba(255, 235, 59, 0.8);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+        #main-surprise { display: none; z-index: 100; position: relative; }
+
+        .hb-day { font-size: 1.2rem; color: #ff4081; letter-spacing: 3px; margin-bottom: 5px; font-weight: 900; }
+        
+        .name-container { position: relative; display: inline-block; }
+
+        .crown {
+            position: absolute; top: -28px; left: -15px;
+            font-size: 2.2rem; transform: rotate(-15deg);
+            filter: drop-shadow(0 0 5px gold); z-index: 110;
+        }
+
+        .main-title {
+            font-size: 4rem; 
+            font-weight: 900; 
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff; /* PURE WHITE */
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+        }
+
+        .moon-emoji { 
+            margin-left: 8px; 
+            filter: drop-shadow(0 0 15px rgba(255, 235, 59, 0.6)); 
+        }
+
+        .lucky-text { font-size: 0.9rem; color: #ffff00; letter-spacing: 2px; margin-top: 20px; font-weight: 900; }
+        .timer-container { margin-top: 10px; color: #ffff00; font-weight: 900; }
+        .time-row { display: flex; gap: 15px; justify-content: center; font-size: 1.8rem; }
+        .lab { font-size: 0.7rem; color: #fff; display: block; margin-top: 5px; font-weight: bold; }
+
+        .footer-msg { margin-top: 35px; color: #ff4081; font-style: italic; font-weight: 900; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+
+    <div class="overlay"></div>
+
+    <div id="init">
+        <button id="start-btn" onmousedown="startEverything()" ontouchstart="startEverything()">CLICK ME!</button>
+    </div>
+
+    <div class="content" id="main-surprise">
+        <div class="hb-day">HAPPY BIRTHDAY 🎂🦢🌕</div>
+        <div class="name-container">
+            <span class="crown">👑</span>
+            <h1 class="main-title">HAMSA<span class="moon-emoji">🌕</span></h1>
+        </div>
+        <div class="lucky-text">THE WORLD GOT LUCKY SINCE</div>
+        <div class="timer-container">
+            <div class="time-row">
+                <div><span id="d">0</span><span class="lab">DAYS</span></div>
+                <div><span id="h">0</span><span class="lab">HOURS</span></div>
+                <div><span id="m">0</span><span class="lab">MINS</span></div>
+                <div><span id="s">0</span><span class="lab">SECS</span></div>
+            </div>
+        </div>
+        <div class="footer-msg">U 🌕will be always loved by me...🕺❤️</div>
+        <div class="footer-msg">Hope u have a great day 🥰</div>
+   <div class="footer-msg">May ur all wishes come true🥰</div>
+   
+    </div>
+
+    <audio id="mySong" loop preload="auto">
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const birthDate = new Date(2000, 6, 5); 
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - birthDate;
+            document.getElementById('d').innerText = Math.floor(diff / 86400000);
+            document.getElementById('h').innerText = Math.floor((diff / 3600000) % 24);
+            document.getElementById('m').innerText = Math.floor((diff / 60000) % 60);
+            document.getElementById('s').innerText = Math.floor((diff / 1000) % 60);
+        }
+
+        let hasStarted = false;
+        function startEverything() {
+            if(hasStarted) return;
+            hasStarted = true;
+            document.body.style.backgroundImage = "url('bg2.jpg')";
+            document.getElementById('init').style.display = 'none';
+            document.getElementById('main-surprise').style.display = 'block';
+            
+            const audio = document.getElementById('mySong');
+            audio.volume = 1.0;
+            audio.play().catch(() => {
+                document.body.addEventListener('click', () => { audio.play(); }, {once: true});
+            });
+
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+        }
+        setInterval(updateTimer, 1000); updateTimer();
+    </script>
+</body>
+</html>
